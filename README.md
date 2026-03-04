@@ -7,3 +7,28 @@ Quality checks
 4. Plausibility - Outliers, negative values, revenue repeated, industry code mismatch
 5. Semantic inconsistency (Using LLM) - temporal anomaly, Industry vs Company Name Mismatch, grouped inconsistency
 6. Redundancy - Repeating columns
+
+visible flaws
+1. check if provider key, company name, industry code are consistent?
+2. Company name missing
+3. check if year and (provider key, company name, industry code) is unique
+4. Fiscal period end of 6th march is strange
+5. Country name and currency must be consistent
+6. Revenue and currency both or none must be empty
+7. Invalid revenue format and there expected format
+8. Revenue outliers and redundancy by exact match
+9. Negative revenue 
+10. Industry code must be consistent
+11. Date format inconsistent
+
+
+
+
+
+Keep the fields dynamic using a json utility
+Validating with the excel file
+
+
+
+Excel Checks
+Checked the distinct counts for providerkey, company name, and industry code and compared for equality
