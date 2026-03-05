@@ -1,7 +1,8 @@
 {
   "timevalue": {
     "dtype": "int64",
-    "nullable": false
+    "nullable": false,
+    "min":1990
   },
   "providerkey": {
     "dtype": "string",
@@ -35,7 +36,8 @@
   "REVENUE": {
     "dtype": "float64",
     "nullable": true,
-    "decimal": 2
+    "decimal": 2,
+    "min":0
   },
   "unit_REVENUE": {
     "dtype": "string",
