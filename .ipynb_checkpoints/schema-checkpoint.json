@@ -1,0 +1,44 @@
+{
+  "timevalue": {
+    "dtype": "int64",
+    "nullable": false
+  },
+  "providerkey": {
+    "dtype": "string",
+    "nullable": false
+  },
+  "companynameofficial": {
+    "dtype": "string",
+    "nullable": false
+  },
+  "fiscalperiodend": {
+    "dtype": "date",
+    "nullable": true,
+    "format": "%d/%m/%Y"
+  },
+  "operationstatustype": {
+    "dtype": "string",
+    "nullable": true
+  },
+  "ipostatustype": {
+    "dtype": "string",
+    "nullable": true
+  },
+  "geonameen": {
+    "dtype": "string",
+    "nullable": true
+  },
+  "industrycode": {
+    "dtype": "string",
+    "nullable": true
+  },
+  "REVENUE": {
+    "dtype": "float64",
+    "nullable": true,
+    "decimal": 2
+  },
+  "unit_REVENUE": {
+    "dtype": "string",
+    "nullable": true
+  }
+}
