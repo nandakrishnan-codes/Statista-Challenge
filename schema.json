@@ -15,7 +15,7 @@
   "fiscalperiodend": {
     "dtype": "date",
     "nullable": true,
-    "format": "%d/%m/%Y"
+    "format": "%d-%b"
   },
   "operationstatustype": {
     "dtype": "string",
