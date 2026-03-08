@@ -5,6 +5,7 @@ CaseStudy_Quality_sample25 - Copy.xlsx
 
 # environment files
 .ipynb_checkpoints/
+__pycache__/
 
 #output files
 output.xlsx
