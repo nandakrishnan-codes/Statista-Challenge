@@ -7,14 +7,36 @@ from checks.semantic_checks import semantic_inconsistency
 import json 
 import logging
 
-logging.basicConfig(level=logging.INFO, force=True)
-df = pd.read_excel("CaseStudy_Quality_sample25.xlsx")
-with open("schema.json") as f:
-    schema = json.load(f)
+def main():
 
-df = validate_datatype(df,schema)
-df = validate_completeness(df,schema)
-df = validate_redundancy(df)
-df = validate_plausibility(df,schema)
-df = semantic_inconsistency(df, approach=2)
-df.to_excel('output.xlsx', index=False)
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s | %(levelname)s | %(message)s",
+        force=True
+    )
+
+    logging.info("Loading dataset")
+
+    df = pd.read_excel("input/CaseStudy_Quality_sample25.xlsx")
+
+    with open("schema.json") as f:
+        schema = json.load(f)
+
+    df = validate_datatype(df, schema)
+
+    df = validate_completeness(df, schema)
+
+    df = validate_redundancy(df)
+
+    df = validate_plausibility(df, schema)
+
+    df = semantic_inconsistency(df, approach=2)
+
+    logging.info("Saving output")
+    df.to_excel("output/output.xlsx", index=False)
+
+    logging.info("Validation pipeline finished")
+
+
+if __name__ == "__main__":
+    main()
