@@ -1,14 +1,22 @@
 import pandas as pd
 
 def validate_datatype(df: pd.DataFrame, schema: dict) -> pd.DataFrame:
+    """
+    Validate the datatype of each column in the DataFrame against the provided schema.
 
-    df["datatype_issues"] = "" # initialize the column to store integrity issues
+    Args:
+        df (pd.DataFrame): The DataFrame to validate.
+        schema (dict): A dictionary containing column names as keys and their rules as values.
+
+    Returns:
+        pd.DataFrame: The DataFrame with an updated "datatype_issues" column indicating any datatype issues found.
+    """
+    
+    df["datatype_issues"] = "" # initialize the column to store datatype issues
     for col, rules in schema.items():
         dtype = rules["dtype"]
 
-        if dtype == "int64":
-            converted = pd.to_numeric(df[col], errors="coerce")
-        elif dtype == "float64":
+        if dtype in ["int64", "float64"]:
             converted = pd.to_numeric(df[col], errors="coerce")
             
         elif dtype == "date":
@@ -27,8 +35,10 @@ def validate_datatype(df: pd.DataFrame, schema: dict) -> pd.DataFrame:
     
         
         df.loc[invalid, "datatype_issues"] = (
-            df.loc[invalid, "datatype_issues"] + col + ","
+            df.loc[invalid, "datatype_issues"]+ col + ","
         )
 
-    print("Validated datatype issues. Issues found:", df[df["datatype_issues"]!= ""].shape[0])
+    print(
+        f"Validated Datatype. Issues found: {(df['datatype_issues'] != '').sum()}"
+    )
     return df

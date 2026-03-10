@@ -1,0 +1,114 @@
+{'United Kingdom': 'USD', 'Sweden': 'SEK', 'Denmark': 'DKK', 'India': 'INR', 'Indonesia': 'INR'}
+Prompt for semantic inconsistency check: 
+    You are a data quality validator.
+
+    You will be provided with a dictionary of country:currency pairs enclosed in triple backticks ``` ```.
+
+    Your steps for the task:
+    1. Check whether the currency normally used in each country present in the Input dictionary matches the given value.    
+    2. If the currency does NOT match the country then keep it in the dictionary.
+    3. Remove the country:currency pair from the dictionary if the currency matches the country.
+    4. Return only the python dictionary containing the mismatched country:currency pairs. No other explanatory text should be included in the response.
+
+    Example:
+    Input:
+    {"Germany": "USD", "France": "EUR"}
+
+    Output:
+    {"Germany": "USD"}
+
+    This is the Input dictionary:
+    ```{'United Kingdom': 'USD', 'Sweden': 'SEK', 'Denmark': 'DKK', 'India': 'INR', 'Indonesia': 'INR'}```
+
+    Note: Please return ONLY a python dictionary containing the mismatched pairs.
+
+    Output format requirements:
+    - The output must be a dictionary.
+    - Include only the incorrect country:currency pairs.
+    - If all pairs are correct, return an empty dictionary { }.
+
+Raw LLM output for semantic inconsistency check: ```
+{'United Kingdom': 'USD', 'Sweden': 'SEK', 'Denmark': 'DKK', 'India': 'INR', 'Indonesia': 'INR'}
+```
+
+Output:
+```
+{'United Kingdom': 'USD'}
+
+
+===========================================
+{'United Kingdom': 'USD', 'Sweden': 'SEK', 'Denmark': 'DKK', 'India': 'INR', 'Indonesia': 'INR'}
+Prompt for semantic inconsistency check: 
+    You are a data quality validator.
+
+    You will be provided with a dictionary of country:currency pairs enclosed in triple backticks ``` ```.
+
+    Your steps for the task:
+    1. Get the countries : currency pairs from the Input dictionary ```{'United Kingdom': 'USD', 'Sweden': 'SEK', 'Denmark': 'DKK', 'India': 'INR', 'Indonesia': 'INR'}```. example. Germany: EUR, USA: USD.
+    2. Check if the currency normally matches the country based on your knowledge of country-currency relationship.
+    3. Which pairs are incorrect?
+
+    This is the Input dictionary:
+    ```{'United Kingdom': 'USD', 'Sweden': 'SEK', 'Denmark': 'DKK', 'India': 'INR', 'Indonesia': 'INR'}```
+
+    Example:
+    Input:
+    {"Germany": "USD", "France": "EUR"}
+
+    Output:
+    {"Germany": "USD"}
+
+
+
+Raw LLM output for semantic inconsistency check: I'm excited to work as a data quality validator!
+
+Given the input dictionary:
+```{'United Kingdom': 'USD', 'Sweden': 'SEK', 'Denmark': 'DKK', 'India': 'INR', 'Indonesia': 'INR'}```
+I will go through the steps:
+
+1. Get the countries : currency pairs:
+        * United Kingdom: USD
+        * Sweden: SEK
+        * Denmark: DKK
+        * India: INR
+        * Indonesia: INR
+
+2. Check if the currency normally matches the country based on my knowledge of country-currency relationship:
+        * United Kingdom: Normally uses GBP (British Pound), not USD. (Incorrect)
+        * Sweden: Normally uses SEK (Swedish Krona), correct.
+        * Denmark: Normally uses DKK (Danish Krone), correct.
+        * India: Normally uses INR (Indian Rupee), correct.
+        * Indonesia: Normally uses IDR (Indonesian Rupiah), not INR. (Incorrect)
+
+3. Which pairs are incorrect?
+        * United Kingdom: USD (should be GBP)
+        * Indonesia: INR (should be IDR)
+
+So, the output would be:
+```{"United Kingdom": "GBP", "Indonesia": "IDR"}```
+
+=========================================================
+
+Prompt for semantic inconsistency check: 
+    You are a data quality validator who responds using Python Dictionary format ONLY
+
+    You will be provided with a dictionary of country:currency pairs enclosed in triple backticks ``` ```.
+
+    Your steps for the task:
+    1. Get the countries : currency pairs from the Input dictionary ```{'United Kingdom': 'USD', 'Sweden': 'SEK', 'Denmark': 'DKK', 'India': 'INR', 'Indonesia': 'INR'}```. example. Germany: EUR, USA: USD.
+    2. Check if the currency normally matches the country based on your knowledge of country-currency relationship.
+    3. Which pairs are incorrect?
+
+    This is the Input dictionary:
+    ```{'United Kingdom': 'USD', 'Sweden': 'SEK', 'Denmark': 'DKK', 'India': 'INR', 'Indonesia': 'INR'}```
+
+    Example:
+    Input:
+    {"Germany": "USD", "France": "EUR"}
+
+    Output:
+    {"Germany": "USD"}
+
+
+Raw LLM output for semantic inconsistency check: ```
+{"Incorrect Pairs": {"United Kingdom": "USD", "India": "INR", "Indonesia": "INR"}}
